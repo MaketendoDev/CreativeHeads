@@ -4,10 +4,10 @@ import com.google.gson.*;
 import com.google.gson.stream.JsonReader;
 import com.mojang.authlib.GameProfile;
 import com.mojang.authlib.properties.Property;
-import net.minecraft.component.DataComponentTypes;
-import net.minecraft.component.type.ProfileComponent;
 import net.minecraft.item.ItemStack;
 import net.minecraft.item.Items;
+import net.minecraft.nbt.NbtCompound;
+import net.minecraft.nbt.NbtList;
 import net.minecraft.text.Text;
 
 import java.io.InputStreamReader;
@@ -30,7 +30,6 @@ public class HeadFetcher {
                 conn.setConnectTimeout(15000);
                 conn.setReadTimeout(15000);
 
-                // Read full response into string
                 StringBuilder sb = new StringBuilder();
                 try (Scanner scanner = new Scanner(conn.getInputStream())) {
                     while (scanner.hasNextLine()) {
@@ -39,8 +38,8 @@ public class HeadFetcher {
                 }
                 String raw = sb.toString();
 
-                System.out.println("[CreativeHeads] Raw API Response: " +
-                        raw.substring(0, Math.min(300, raw.length())));
+//                System.out.println("[CreativeHeads] Raw API Response: " +
+//                        raw.substring(0, Math.min(300, raw.length())));
 
                 JsonReader reader = new JsonReader(new java.io.StringReader(raw));
                 reader.setLenient(true);
@@ -68,18 +67,33 @@ public class HeadFetcher {
 
     private static ItemStack makeHead(String name, String textureId) {
         ItemStack stack = new ItemStack(Items.PLAYER_HEAD);
+        stack.setCustomName(Text.literal(name != null ? name : "Head"));
 
-        GameProfile profile = new GameProfile(UUID.randomUUID(), name);
-        profile.getProperties().put("textures",
-                new Property("textures", Base64.getEncoder().encodeToString((
-                        "{\"textures\":{\"SKIN\":{\"url\":\"https://textures.minecraft.net/texture/" + textureId + "\"}}}"
-                ).getBytes())));
+        GameProfile profile = new GameProfile(UUID.randomUUID(), name != null ? name : "Head");
+        String json = String.format(
+                "{\"textures\":{\"SKIN\":{\"url\":\"https://textures.minecraft.net/texture/%s\"}}}",
+                textureId
+        );
+        String encoded = Base64.getEncoder().encodeToString(json.getBytes(StandardCharsets.UTF_8));
+        profile.getProperties().put("textures", new Property("textures", encoded));
 
-        stack.set(DataComponentTypes.PROFILE, new ProfileComponent(profile));
-        stack.set(DataComponentTypes.CUSTOM_NAME, Text.literal(name));
+        NbtCompound skullOwner = new NbtCompound();
+        skullOwner.putUuid("Id", profile.getId());
+        skullOwner.putString("Name", profile.getName());
+
+        NbtCompound properties = new NbtCompound();
+        NbtCompound textureEntry = new NbtCompound();
+        textureEntry.putString("Value", encoded);
+        properties.put("textures", new NbtList());
+        ((NbtList) properties.get("textures")).add(textureEntry);
+        skullOwner.put("Properties", properties);
+
+        NbtCompound stackTag = stack.getOrCreateNbt();
+        stackTag.put("SkullOwner", skullOwner);
 
         return stack;
     }
+
 
     public static List<ItemStack> getHeads() {
         return heads;
