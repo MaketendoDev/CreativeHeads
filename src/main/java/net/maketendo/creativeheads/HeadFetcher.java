@@ -18,7 +18,7 @@ import java.util.*;
 import java.util.concurrent.CompletableFuture;
 
 public class HeadFetcher {
-    private static final String API_URL = "https://minecraft-heads.com/api/heads/custom-heads?app_uuid=d7e9ffeb-1bd1-4955-9c75-a4fc89ea0860&value=true"; // example
+    private static final String API_URL = "https://minecraft-heads.com/api/heads/custom-heads?app_uuid=d7e9ffeb-1bd1-4955-9c75-a4fc89ea0860&value=true";
     private static final List<ItemStack> heads = new ArrayList<>();
 
     public static CompletableFuture<Void> fetchAllHeads() {
@@ -39,8 +39,8 @@ public class HeadFetcher {
                 }
                 String raw = sb.toString();
 
-                System.out.println("[CreativeHeads] Raw API Response: " +
-                        raw.substring(0, Math.min(300, raw.length())));
+//                System.out.println("[CreativeHeads] Raw API Response: " +
+//                        raw.substring(0, Math.min(300, raw.length())));
 
                 JsonReader reader = new JsonReader(new java.io.StringReader(raw));
                 reader.setLenient(true);
