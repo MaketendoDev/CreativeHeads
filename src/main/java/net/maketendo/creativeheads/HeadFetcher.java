@@ -69,17 +69,26 @@ public class HeadFetcher {
     private static ItemStack makeHead(String name, String textureId) {
         ItemStack stack = new ItemStack(Items.PLAYER_HEAD);
 
-        GameProfile profile = new GameProfile(UUID.randomUUID(), name);
-        profile.getProperties().put("textures",
-                new Property("textures", Base64.getEncoder().encodeToString((
-                        "{\"textures\":{\"SKIN\":{\"url\":\"https://textures.minecraft.net/texture/" + textureId + "\"}}}"
-                ).getBytes())));
+        GameProfile profile = new GameProfile(UUID.randomUUID(), "head");
+
+        String json = String.format(
+                "{\"textures\":{\"SKIN\":{\"url\":\"https://textures.minecraft.net/texture/%s\"}}}",
+                textureId
+        );
+        String encoded = Base64.getEncoder().encodeToString(json.getBytes(StandardCharsets.UTF_8));
+        profile.getProperties().put("textures", new Property("textures", encoded));
 
         stack.set(DataComponentTypes.PROFILE, new ProfileComponent(profile));
-        stack.set(DataComponentTypes.CUSTOM_NAME, Text.literal(name));
+
+        if (name != null && !name.isEmpty()) {
+            stack.set(DataComponentTypes.CUSTOM_NAME, Text.literal(
+                    name.length() > 32 ? name.substring(0, 32) : name
+            ));
+        }
 
         return stack;
     }
+
 
     public static List<ItemStack> getHeads() {
         return heads;
