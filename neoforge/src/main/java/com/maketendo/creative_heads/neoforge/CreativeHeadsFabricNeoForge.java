@@ -5,9 +5,9 @@ import net.neoforged.fml.common.Mod;
 import com.maketendo.creative_heads.CreativeHeads;
 
 @Mod(CreativeHeads.MOD_ID)
-public final class ExampleModNeoForge {
-    public ExampleModNeoForge() {
-        // Run our common setup.
+public final class CreativeHeadsFabricNeoForge {
+    public CreativeHeadsFabricNeoForge() {
+
         CreativeHeads.init();
     }
 }

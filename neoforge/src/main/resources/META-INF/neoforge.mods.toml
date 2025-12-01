@@ -1,17 +1,17 @@
 modLoader = "javafml"
 loaderVersion = "[10,)"
-#issueTrackerURL = ""
+issueTrackerURL = "https://github.com/MaketendoDev/CreativeHeads"
 license = "Insert License Here"
 
 [[mods]]
 modId = "creative_heads"
 version = "${version}"
 displayName = "CreativeHeads"
-authors = "Me!"
+authors = "Maketendo"
 description = '''
-This is an example description! Tell everyone what your mod is about!
+A mod that adds Minecraft Heads from Minecraft Heads V2.0 to the creative inventory for easier access to builders!
 '''
-#logoFile = ""
+logoFile = "assets/creative_heads/icon.png"
 
 [[dependencies.creative_heads]]
 modId = "neoforge"

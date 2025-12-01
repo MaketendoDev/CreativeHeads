@@ -3,23 +3,25 @@
   "id": "creative_heads",
   "version": "${version}",
   "name": "CreativeHeads",
-  "description": "This is an example description! Tell everyone what your mod is about!",
+  "description": "A mod that adds Minecraft Heads from Minecraft Heads V2.0 to the creative inventory for easier access to builders!",
   "authors": [
-    "Me!"
+    "Maketendo"
   ],
   "contact": {
-    "homepage": "https://fabricmc.net/",
-    "sources": "https://github.com/FabricMC/fabric-example-mod"
+    "sources": "https://github.com/MaketendoDev/CreativeHeads"
   },
   "license": "CC0-1.0",
   "icon": "assets/creative_heads/icon.png",
   "environment": "*",
   "entrypoints": {
     "main": [
-      "com.maketendo.creative_heads.fabric.ExampleModFabric"
+      "com.maketendo.creative_heads.fabric.CreativeHeadsFabric"
     ],
     "client": [
-      "com.maketendo.creative_heads.fabric.client.ExampleModFabricClient"
+      "com.maketendo.creative_heads.fabric.client.CreativeHeadsFabric"
+    ],
+    "modmenu": [
+      "com.maketendo.creative_heads.fabric.compat.CreativeHeadsMenuIntegration"
     ]
   },
   "mixins": [
@@ -27,12 +29,9 @@
   ],
   "depends": {
     "fabricloader": ">=0.18.1",
-    "minecraft": "~1.21.10",
+    "minecraft": "~1.21.9-1.21.10",
     "java": ">=21",
-    "architectury": ">=18.0.6",
+    "architectury": ">=18.0.5",
     "fabric-api": "*"
-  },
-  "suggests": {
-    "another-mod": "*"
   }
 }
