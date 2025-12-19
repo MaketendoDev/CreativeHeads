@@ -29,7 +29,7 @@ public final class CreativeHeads {
         CreativeHeadsConfig.load();
 
         HeadFetcher.fetchAllHeads();
-        CreativeHeadsTab.register();
+        CreativeHeadsTab.init();
 
         LOGGER.info("Successfully Initialised CreativeHeads Mod!");
     }
